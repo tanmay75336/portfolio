@@ -1,0 +1,273 @@
+@font-face {
+  font-family: Caveat;
+  src: url(/fonts/caveat.woff);
+}
+.room,
+.room > canvas,
+.plate,
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.room > canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.room > canvas.ready {
+  opacity: 1;
+}
+.stage {
+  width: 1672px;
+  height: 941px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.plate {
+  background: url(/room/study.webp) center / 100% 100%;
+  transition: filter 0.24s;
+}
+.ready + .stage .plate {
+  display: none;
+}
+.unlit .plate {
+  filter: brightness(0.53) saturate(0.6);
+}
+.dim .plate:after,
+.unlit .plate:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 470px 200px at 832px 42px,
+    #0a0603ed,
+    transparent
+  );
+}
+.unlit .plate:before {
+  background: radial-gradient(
+    ellipse 610px 360px at 295px 533px,
+    #040a1ed9,
+    transparent
+  );
+}
+.object {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: transparent;
+  border: 0;
+  outline-offset: 4px;
+  touch-action: pan-y;
+}
+.object span {
+  opacity: 0;
+  white-space: nowrap;
+  padding: 8px 14px;
+  font:
+    500 17px Arial,
+    sans-serif;
+  background: #151310d9;
+  backdrop-filter: blur(8px);
+  border: 1px solid #fff4;
+  border-radius: 6px;
+  transition: 0.2s;
+  transform: translateY(7px);
+  pointer-events: none;
+}
+.object:is(.hint, :focus-visible) span {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .object:hover span {
+    opacity: 1;
+    transform: none;
+  }
+}
+.object.computer {
+  align-items: end;
+  padding-bottom: 7px;
+}
+.object.contact span,
+.object.lamp span {
+  position: absolute;
+  top: 93%;
+}
+.object.keyboard.hint span {
+  display: none;
+}
+.object.game span {
+  position: absolute;
+  bottom: 100%;
+}
+.postit {
+  position: absolute;
+  left: 935px;
+  top: 326px;
+  width: 44px;
+  font:
+    700 15px/0.89 Caveat,
+    cursive;
+  text-align: center;
+  color: #4d371b;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.indicator,
+.radio-light {
+  position: absolute;
+  left: 935px;
+  top: 633px;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  box-shadow: 0 0 12px 5px #a4ea3988;
+  background: #d2ff94;
+  animation: pulse 3s ease-in-out infinite;
+}
+.radio-light {
+  left: 1420px;
+  top: 571px;
+  background: #ff930e;
+  box-shadow: 0 0 8px 1px #ff7d00;
+  animation-duration: 0.6s;
+}
+.screen-glow {
+  position: absolute;
+  left: 615px;
+  top: 346px;
+  width: 333px;
+  height: 256px;
+  border-radius: 14px;
+  box-shadow: 0 0 41px 8px #76bdff47;
+  pointer-events: none;
+}
+.steam,
+.motes,
+.rain {
+  pointer-events: none;
+}
+.motes i,
+.rain i,
+.steam i {
+  position: absolute;
+  opacity: 0;
+  animation: float 10s linear infinite;
+}
+.motes i {
+  width: 2px;
+  height: 2px;
+  background: #ffedce;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px #fda4;
+}
+.rain {
+  position: absolute;
+  top: 0;
+  left: 1400px;
+  width: 272px;
+  height: 414px;
+  overflow: hidden;
+}
+.rain i {
+  width: 1px;
+  height: 20px;
+  background: #d8eafa;
+  animation-name: drip;
+}
+.steam {
+  position: absolute;
+  left: 1384px;
+  top: 630px;
+}
+.steam i {
+  border-radius: 50%;
+  width: 18px;
+  height: 42px;
+  filter: blur(6px);
+  background: #fff6dc;
+  animation: steam 5s infinite;
+}
+.steam i:nth-child(2) {
+  left: 16px;
+  animation-delay: -1.6s;
+}
+.steam i:nth-child(3) {
+  left: 7px;
+  animation-delay: -3.2s;
+}
+@keyframes float {
+  0% {
+    transform: translate(-6px, 36px);
+  }
+  40% {
+    opacity: 0.51;
+  }
+  100% {
+    transform: translate(24px, -42px);
+  }
+}
+@keyframes steam {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate(15px, -86px) scale(1.3);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes drip {
+  15%,
+  70% {
+    opacity: 0.17;
+  }
+  100% {
+    transform: translate(-10px, 449px);
+  }
+}
+.room,
+.stage {
+  overflow: clip;
+}
+.arrived .stage {
+  will-change: auto;
+}
+.room:not(.near) .glass {
+  pointer-events: none;
+}
+.stage .postit:before {
+  content: '';
+  position: absolute;
+  inset: -5px 0 -6px;
+  z-index: -1;
+  background: linear-gradient(115deg, #c8a045, #d6ad54);
+  box-shadow: 1px 2px 2px #0004;
+}
+.unlit .postit {
+  filter: brightness(0.62);
+}
+.room .stage .postit {
+  isolation: isolate;
+}
+.postit {
+  z-index: 1;
+}
+.object {
+  z-index: 2;
+}
+.stage .postit:before {
+  inset: -6px 0 -11px;
+}
